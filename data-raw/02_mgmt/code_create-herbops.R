@@ -19,11 +19,13 @@ d19 <- read_excel("data-raw/02_mgmt/byhand_herbicide-ops.xlsx",
                   sheet = "2019",
                   skip = 5)
 
-#--Bo has different records, he says 2.5 L roundup on 6 of april
 d20 <- read_excel("data-raw/02_mgmt/byhand_herbicide-ops.xlsx",
                   sheet = "2020",
                   skip = 5) |> 
-  mutate(amount = ifelse(date_char == "6 of april", 2.5, amount))
+  #--Bo has different records, he says 2.5 L roundup on 6 of april
+  mutate(amount = ifelse(date_char == "6 of april", 2.5, amount)) |> 
+  #--fighter 480 not reading in for some reason
+  mutate(amount = ifelse(product == "Fighter 480", 0.4, amount))
 
 
 
