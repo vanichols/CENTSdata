@@ -86,7 +86,7 @@ res3
 # 4. write it ----------------------------------------------------------------
 
 res3 %>% 
-  write_csv("data-raw/03_msmt/weed_species_fixbyhand.csv")
+  writexl::write_xlsx("data-raw/03_msmt/weed_species_fixbyhand.xlsx")
 
 
 # 5. fix it by hand -------------------------------------------------------
