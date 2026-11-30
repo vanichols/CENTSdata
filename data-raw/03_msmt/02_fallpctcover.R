@@ -122,7 +122,7 @@ d5 <-
   mutate(eppo_code = case_when(
     (cover_type == "volunteer" & year == 2018) ~ "horvw",
     (cover_type == "volunteer" & year == 2019) ~ "avesa",
-    (cover_type == "clover") ~ "trfre",
+    (cover_type == "clover") ~ "trfpr",
     (cover_type == "radish") ~ "rapsr",
     (cover_type == "cirss") ~ "cirar",
     TRUE ~ cover_type)
